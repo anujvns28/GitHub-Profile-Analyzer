@@ -1,10 +1,8 @@
-# GitHub Profile Analyzer
+# GitHub Profile Analyzer API
 
-A full-stack GitHub Profile Analyzer built using **Node.js, Express.js, MySQL, React, and Tailwind CSS**. The application fetches public GitHub profile data, generates useful insights, stores the analysis in MySQL, and displays it through a modern dashboard.
+A backend service built using **Node.js, Express.js, MySQL, and GitHub REST API** that analyzes GitHub user profiles, generates useful insights, stores them in a MySQL database, and provides APIs to access the analyzed data.
 
 ## Features
-
-### Backend
 
 * Fetch GitHub user profile using GitHub Public API
 * Analyze profile statistics
@@ -13,28 +11,9 @@ A full-stack GitHub Profile Analyzer built using **Node.js, Express.js, MySQL, R
 * Search analyzed profiles
 * Pagination support
 * Refresh profile analysis
-
-### Frontend
-
-* Search GitHub users
-* View analyzed profiles
-* Detailed profile dashboard
-* Top programming languages
-* Popular repository
-* Profile score calculation
-* Refresh analysis button
-* Responsive UI with Tailwind CSS
+* RESTful API architecture
 
 ## Tech Stack
-
-### Frontend
-
-* React.js
-* React Router
-* Axios
-* Tailwind CSS
-
-### Backend
 
 * Node.js
 * Express.js
@@ -43,24 +22,11 @@ A full-stack GitHub Profile Analyzer built using **Node.js, Express.js, MySQL, R
 * dotenv
 * cors
 
-### Third-Party API
+## Third-Party API
 
 * GitHub REST API
 
 ## Project Structure
-
-### Frontend
-
-```text
-src/
-├── components/
-├── pages/
-├── services/
-├── App.jsx
-└── main.jsx
-```
-
-### Backend
 
 ```text
 backend/
@@ -110,10 +76,11 @@ git clone <repository-url>
 cd github-profile-analyzer
 ```
 
-## Backend Setup
+## Setup
+
+Install dependencies:
 
 ```bash
-cd backend
 npm install
 ```
 
@@ -130,30 +97,16 @@ DB_NAME=github_analyzer
 GITHUB_TOKEN=your_github_token
 ```
 
-Run backend
+Run server:
 
 ```bash
 npm run dev
 ```
 
-Backend runs on:
+Server runs on:
 
 ```text
 http://localhost:5000
-```
-
-## Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Frontend runs on:
-
-```text
-http://localhost:5173
 ```
 
 ## API Endpoints
@@ -202,7 +155,7 @@ PUT /api/profiles/:username/refresh
 
 ## Insights Generated
 
-The application calculates:
+The API calculates and stores:
 
 * Followers Count
 * Following Count
@@ -224,17 +177,33 @@ Profile Score =
 + (Forks × 2)
 ```
 
+## Sample Response
+
+```json
+{
+  "success": true,
+  "message": "Profile analyzed successfully",
+  "data": {
+    "username": "octocat",
+    "followers": 100,
+    "public_repos": 8,
+    "total_stars": 45,
+    "profile_score": 449
+  }
+}
+```
+
 ## Future Improvements
 
-* Authentication
-* GitHub OAuth Login
-* Charts and Analytics
-* Export Reports
-* User Activity Tracking
-* Dark Mode
+* GitHub OAuth Authentication
+* Swagger API Documentation
+* Redis Caching
+* Analytics Dashboard
+* Rate Limiting
+* Unit & Integration Tests
 
 ## Author
 
 Developed as part of a Node.js Backend Assignment.
 
-**Tech Stack:** Node.js • Express.js • MySQL • React • Tailwind CSS
+**Tech Stack:** Node.js • Express.js • MySQL • GitHub REST API
