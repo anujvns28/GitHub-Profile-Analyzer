@@ -18,8 +18,6 @@ console.log("MYSQLDATABASE =", process.env.MYSQLDATABASE);
 
 (async () => {
   try {
-    await pool.query("DROP TABLE IF EXISTS profiles");
-    
     await pool.query(`
       CREATE TABLE IF NOT EXISTS profiles (
         id INT AUTO_INCREMENT PRIMARY KEY,
